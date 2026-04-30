@@ -1,0 +1,685 @@
+openapi: 3.1.0
+x-stoplight:
+  id: v6hpjqo0kzabk
+info:
+  title: Event Planner API
+  version: '1.0'
+  description: API for managing events, participants, and tags
+servers:
+  - url: 'http://localhost:3000'
+paths:
+  /health:
+    get:
+      summary: Health Check
+      tags:
+        - Health
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+      operationId: get-health
+  
+  /events:
+    get:
+      summary: Get all events
+      tags:
+        - Events
+      parameters:
+        - name: search
+          in: query
+          schema:
+            type: string
+          description: Search events by title, description, or location
+        - name: tagId
+          in: query
+          schema:
+            type: string
+            format: uuid
+          description: Filter events by tag ID
+        - name: dateFrom
+          in: query
+          schema:
+            type: string
+            format: date-time
+          description: Filter events starting from this date
+        - name: dateTo
+          in: query
+          schema:
+            type: string
+            format: date-time
+          description: Filter events until this date
+        - name: location
+          in: query
+          schema:
+            type: string
+          description: Filter events by location
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Event'
+      operationId: get-events
+    post:
+      summary: Create event
+      tags:
+        - Events
+      operationId: post-events
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                description:
+                  type: string
+                location:
+                  type: string
+                date:
+                  type: string
+                  format: date-time
+                imageUrl:
+                  type: string
+              required:
+                - title
+                - location
+                - date
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Event'
+        '400':
+          description: Bad Request - Validation error
+        '500':
+          description: Internal Server Error
+  
+  '/events/{id}':
+    parameters:
+      - schema:
+          type: string
+        name: id
+        in: path
+        required: true
+    get:
+      summary: Get event by ID
+      tags:
+        - Events
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Event'
+        '404':
+          description: Not Found
+        '400':
+          description: Bad Request - Invalid ID format
+        '500':
+          description: Internal Server Error
+      operationId: get-events-id
+    put:
+      summary: Update event
+      tags:
+        - Events
+      operationId: put-events-id
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                description:
+                  type: string
+                location:
+                  type: string
+                date:
+                  type: string
+                  format: date-time
+                imageUrl:
+                  type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Event'
+        '400':
+          description: Bad Request - Validation error
+        '404':
+          description: Not Found - Event does not exist
+        '500':
+          description: Internal Server Error
+    delete:
+      summary: Delete event
+      tags:
+        - Events
+      operationId: delete-events-id
+      responses:
+        '204':
+          description: No Content
+        '400':
+          description: Bad Request - Invalid ID format
+        '404':
+          description: Not Found - Event does not exist
+        '500':
+          description: Internal Server Error
+  
+  '/events/{id}/tags/{tagId}':
+    parameters:
+      - schema:
+          type: string
+        name: id
+        in: path
+        required: true
+      - schema:
+          type: string
+        name: tagId
+        in: path
+        required: true
+    post:
+      summary: Add tag to event
+      tags:
+        - Events
+      operationId: post-events-id-tags-tagId
+      responses:
+        '204':
+          description: No Content
+        '400':
+          description: Bad Request - Invalid ID format
+        '404':
+          description: Not Found - Event or tag does not exist
+        '500':
+          description: Internal Server Error
+    delete:
+      summary: Remove tag from event
+      tags:
+        - Events
+      operationId: delete-events-id-tags-tagId
+      responses:
+        '204':
+          description: No Content
+        '400':
+          description: Bad Request - Invalid ID format
+        '500':
+          description: Internal Server Error
+  
+  '/events/{id}/participants/{participantId}':
+    parameters:
+      - schema:
+          type: string
+        name: id
+        in: path
+        required: true
+      - schema:
+          type: string
+        name: participantId
+        in: path
+        required: true
+    post:
+      summary: Add participant to event
+      tags:
+        - Events
+      operationId: post-events-id-participants-participantId
+      responses:
+        '204':
+          description: No Content
+        '400':
+          description: Bad Request - Invalid ID format
+        '404':
+          description: Not Found - Event or participant does not exist
+        '500':
+          description: Internal Server Error
+    delete:
+      summary: Remove participant from event
+      tags:
+        - Events
+      operationId: delete-events-id-participants-participantId
+      responses:
+        '204':
+          description: No Content
+        '400':
+          description: Bad Request - Invalid ID format
+        '500':
+          description: Internal Server Error
+  
+  '/events/{eventId}/participants':
+    parameters:
+      - schema:
+          type: string
+        name: eventId
+        in: path
+        required: true
+    get:
+      summary: Get participants by event
+      tags:
+        - Participants
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Participant'
+        '400':
+          description: Bad Request - Invalid ID format
+        '500':
+          description: Internal Server Error
+      operationId: get-events-eventId-participants
+  
+  /participants:
+    get:
+      summary: Get all participants
+      tags:
+        - Participants
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Participant'
+      operationId: get-participants
+    post:
+      summary: Create participant
+      tags:
+        - Participants
+      operationId: post-participants
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                email:
+                  type: string
+                  format: email
+                phone:
+                  type: string
+              required:
+                - name
+                - email
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Participant'
+        '400':
+          description: Bad Request - Validation error
+        '409':
+          description: Conflict - Email already exists
+        '500':
+          description: Internal Server Error
+  
+  '/participants/{id}':
+    parameters:
+      - schema:
+          type: string
+        name: id
+        in: path
+        required: true
+    get:
+      summary: Get participant by ID
+      tags:
+        - Participants
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Participant'
+        '404':
+          description: Not Found
+        '400':
+          description: Bad Request - Invalid ID format
+        '500':
+          description: Internal Server Error
+      operationId: get-participants-id
+    put:
+      summary: Update participant
+      tags:
+        - Participants
+      operationId: put-participants-id
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                email:
+                  type: string
+                  format: email
+                phone:
+                  type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Participant'
+        '400':
+          description: Bad Request - Validation error
+        '404':
+          description: Not Found - Participant does not exist
+        '409':
+          description: Conflict - Email already exists
+        '500':
+          description: Internal Server Error
+    delete:
+      summary: Delete participant
+      tags:
+        - Participants
+      operationId: delete-participants-id
+      responses:
+        '204':
+          description: No Content
+        '400':
+          description: Bad Request - Invalid ID format
+        '404':
+          description: Not Found - Participant does not exist
+        '500':
+          description: Internal Server Error
+  
+  '/participants/{id}/events':
+    parameters:
+      - schema:
+          type: string
+        name: id
+        in: path
+        required: true
+    get:
+      summary: Get events by participant
+      tags:
+        - Events
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Event'
+        '400':
+          description: Bad Request - Invalid ID format
+        '500':
+          description: Internal Server Error
+      operationId: get-participants-id-events
+  
+  /tags:
+    get:
+      summary: Get all tags
+      tags:
+        - Tags
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Tag'
+      operationId: get-tags
+    post:
+      summary: Create tag
+      tags:
+        - Tags
+      operationId: post-tags
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                color:
+                  type: string
+                  pattern: '^#[0-9A-Fa-f]{6}$'
+                  default: '#3B82F6'
+              required:
+                - name
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tag'
+        '400':
+          description: Bad Request - Validation error
+        '409':
+          description: Conflict - Tag name already exists
+        '500':
+          description: Internal Server Error
+  
+  '/tags/{id}':
+    parameters:
+      - schema:
+          type: string
+        name: id
+        in: path
+        required: true
+    get:
+      summary: Get tag by ID
+      tags:
+        - Tags
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tag'
+        '404':
+          description: Not Found
+        '400':
+          description: Bad Request - Invalid ID format
+        '500':
+          description: Internal Server Error
+      operationId: get-tags-id
+    put:
+      summary: Update tag
+      tags:
+        - Tags
+      operationId: put-tags-id
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                color:
+                  type: string
+                  pattern: '^#[0-9A-Fa-f]{6}$'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tag'
+        '400':
+          description: Bad Request - Validation error
+        '404':
+          description: Not Found - Tag does not exist
+        '409':
+          description: Conflict - Tag name already exists
+        '500':
+          description: Internal Server Error
+    delete:
+      summary: Delete tag
+      tags:
+        - Tags
+      operationId: delete-tags-id
+      responses:
+        '204':
+          description: No Content
+        '400':
+          description: Bad Request - Invalid ID format
+        '404':
+          description: Not Found - Tag does not exist
+        '500':
+          description: Internal Server Error
+  
+  /weather/forecast:
+    get:
+      summary: Get weather forecast for event location and date
+      tags:
+        - Weather
+      parameters:
+        - name: latitude
+          in: query
+          required: true
+          schema:
+            type: number
+          description: Latitude of the event location
+        - name: longitude
+          in: query
+          required: true
+          schema:
+            type: number
+          description: Longitude of the event location
+        - name: timezone
+          in: query
+          required: false
+          schema:
+            type: string
+          description: "Timezone (default: auto)"
+      responses:
+        '200':
+          description: Weather forecast data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+        '400':
+          description: Bad Request - Invalid parameters
+        '500':
+          description: Internal Server Error
+
+components:
+  schemas:
+    Event:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        location:
+          type: string
+        date:
+          type: string
+          format: date-time
+        imageUrl:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        tags:
+          type: array
+          items:
+            $ref: '#/components/schemas/Tag'
+        participants:
+          type: array
+          items:
+            $ref: '#/components/schemas/Participant'
+      required:
+        - id
+        - title
+        - location
+        - date
+        - createdAt
+        - updatedAt
+    
+    Participant:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - email
+        - createdAt
+        - updatedAt
+    
+    Tag:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        color:
+          type: string
+          pattern: '^#[0-9A-Fa-f]{6}$'
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - color
+        - createdAt
+        - updatedAt
+

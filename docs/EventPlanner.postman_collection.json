@@ -1,0 +1,182 @@
+{
+  "info": {
+    "name": "Event Planner API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "a6c2d4c0-0000-4000-8000-000000000001"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "GET /api/health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api","health"]
+            },
+            "description": "Prüft ob die API läuft und erreichbar ist."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tags",
+      "item": [
+        {
+          "name": "POST /api/tags (create)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"name\": \"Workshop\",\n  \"color\": \"#3B82F6\"\n}"},
+            "url": {"raw": "http://localhost:3000/api/tags", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","tags"]},
+            "description": "Erstellt einen neuen Tag mit Namen und Farbe (Hex-Code). Name muss unique sein."
+          }
+        },
+        {
+          "name": "GET /api/tags (list)",
+          "request": {"method": "GET", "header": [], "url": {"raw": "http://localhost:3000/api/tags", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","tags"]}, "description": "Gibt alle Tags zurück."}
+        },
+        {
+          "name": "GET /api/tags/:id",
+          "request": {"method": "GET", "header": [], "url": {"raw": "http://localhost:3000/api/tags/{{tagId}}", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","tags","{{tagId}}"]}, "description": "Gibt Details zu einem Tag zurück (mit zugeordneten Events)."}
+        },
+        {
+          "name": "PUT /api/tags/:id",
+          "request": {"method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode":"raw","raw": "{\n  \"name\": \"Workshop Updated\"\n}"}, "url": {"raw": "http://localhost:3000/api/tags/{{tagId}}", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","tags","{{tagId}}"]}, "description": "Aktualisiert einen Tag (Name und/oder Farbe). Name muss unique bleiben."}
+        },
+        {
+          "name": "DELETE /api/tags/:id",
+          "request": {"method": "DELETE", "header": [], "url": {"raw": "http://localhost:3000/api/tags/{{tagId}}", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","tags","{{tagId}}"]}, "description": "Löscht einen Tag permanent."}
+        }
+      ]
+    },
+    {
+      "name": "Participants",
+      "item": [
+        {
+          "name": "POST /api/participants (create)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"name\": \"Alice Example\",\n  \"email\": \"alice@example.com\",\n  \"phone\": \"\"\n}"},
+            "url": {"raw": "http://localhost:3000/api/participants", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","participants"]},
+            "description": "Erstellt einen neuen Teilnehmer. E-Mail muss unique sein."
+          }
+        },
+        {
+          "name": "GET /api/participants (list)",
+          "request": {"method": "GET", "header": [], "url": {"raw": "http://localhost:3000/api/participants", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","participants"]}, "description": "Gibt alle Teilnehmer mit ihren zugeordneten Events zurück."}
+        },
+        {
+          "name": "GET /api/participants/:id",
+          "request": {"method": "GET", "header": [], "url": {"raw": "http://localhost:3000/api/participants/{{participantId}}", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","participants","{{participantId}}"]}, "description": "Gibt Details zu einem Teilnehmer inkl. zugeordneter Events zurück."}
+        },
+        {
+          "name": "PUT /api/participants/:id",
+          "request": {"method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode":"raw","raw": "{\n  \"name\": \"Alice Updated\"\n}"}, "url": {"raw": "http://localhost:3000/api/participants/{{participantId}}", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","participants","{{participantId}}"]}, "description": "Aktualisiert einen Teilnehmer (Name, E-Mail, Telefon). E-Mail muss unique bleiben."}
+        },
+        {
+          "name": "DELETE /api/participants/:id",
+          "request": {"method": "DELETE", "header": [], "url": {"raw": "http://localhost:3000/api/participants/{{participantId}}", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","participants","{{participantId}}"]}, "description": "Löscht einen Teilnehmer permanent."}
+        },
+        {
+          "name": "GET /api/participants/:id/events",
+          "request": {"method": "GET", "header": [], "url": {"raw": "http://localhost:3000/api/participants/{{participantId}}/events", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","participants","{{participantId}}","events"]}, "description": "Gibt alle Events zurück, an denen der Teilnehmer teilnimmt."}
+        }
+      ]
+    },
+    {
+      "name": "Events",
+      "item": [
+        {
+          "name": "POST /api/events (create)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"title\": \"Kickoff\",\n  \"description\": \"Quarterly planning\",\n  \"location\": \"Room A\",\n  \"date\": \"2025-01-01T10:00:00.000Z\",\n  \"imageUrl\": \"\"\n}"},
+            "url": {"raw": "http://localhost:3000/api/events", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","events"]},
+            "description": "Erstellt ein neues Event mit Titel, Beschreibung, Ort, Datum und optional Bild-URL."
+          }
+        },
+        {
+          "name": "GET /api/events (list & filter)",
+          "request": {"method": "GET", "header": [], "url": {"raw": "http://localhost:3000/api/events?search=&location=&dateFrom=&dateTo=&tagId=", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","events"], "query": [
+              {"key": "search", "value": ""},
+              {"key": "location", "value": ""},
+              {"key": "dateFrom", "value": ""},
+              {"key": "dateTo", "value": ""},
+              {"key": "tagId", "value": ""}
+          ]}, "description": "Gibt alle Events zurück. Filterbar nach: search (Titel/Beschreibung), location, dateFrom, dateTo, tagId."}
+        },
+        {
+          "name": "GET /api/events/:id",
+          "request": {"method": "GET", "header": [], "url": {"raw": "http://localhost:3000/api/events/{{eventId}}", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","events","{{eventId}}"]}, "description": "Gibt Details zu einem Event inkl. zugeordneter Tags und Teilnehmer zurück."}
+        },
+        {
+          "name": "PUT /api/events/:id",
+          "request": {"method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode":"raw","raw": "{\n  \"title\": \"Kickoff Updated\"\n}"}, "url": {"raw": "http://localhost:3000/api/events/{{eventId}}", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","events","{{eventId}}"]}, "description": "Aktualisiert ein Event (Titel, Beschreibung, Ort, Datum, Bild-URL)."}
+        },
+        {
+          "name": "DELETE /api/events/:id",
+          "request": {"method": "DELETE", "header": [], "url": {"raw": "http://localhost:3000/api/events/{{eventId}}", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","events","{{eventId}}"]}, "description": "Löscht ein Event permanent."}
+        },
+        {
+          "name": "POST /api/events/:id/tags/:tagId",
+          "request": {"method": "POST", "header": [], "url": {"raw": "http://localhost:3000/api/events/{{eventId}}/tags/{{tagId}}", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","events","{{eventId}}","tags","{{tagId}}"]}, "description": "Ordnet einen Tag zu einem Event zu."}
+        },
+        {
+          "name": "DELETE /api/events/:id/tags/:tagId",
+          "request": {"method": "DELETE", "header": [], "url": {"raw": "http://localhost:3000/api/events/{{eventId}}/tags/{{tagId}}", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","events","{{eventId}}","tags","{{tagId}}"]}, "description": "Entfernt die Zuordnung eines Tags von einem Event."}
+        },
+        {
+          "name": "POST /api/events/:id/participants/:participantId",
+          "request": {"method": "POST", "header": [], "url": {"raw": "http://localhost:3000/api/events/{{eventId}}/participants/{{participantId}}", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","events","{{eventId}}","participants","{{participantId}}"]}, "description": "Fügt einen Teilnehmer zu einem Event hinzu."}
+        },
+        {
+          "name": "DELETE /api/events/:id/participants/:participantId",
+          "request": {"method": "DELETE", "header": [], "url": {"raw": "http://localhost:3000/api/events/{{eventId}}/participants/{{participantId}}", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","events","{{eventId}}","participants","{{participantId}}"]}, "description": "Entfernt einen Teilnehmer von einem Event."}
+        },
+        {
+          "name": "GET /api/events/:eventId/participants",
+          "request": {"method": "GET", "header": [], "url": {"raw": "http://localhost:3000/api/events/{{eventId}}/participants", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","events","{{eventId}}","participants"]}, "description": "Gibt alle Teilnehmer eines Events zurück."}
+        }
+      ]
+    },
+    {
+      "name": "Weather",
+      "item": [
+        {
+          "name": "GET /api/weather/forecast",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/weather/forecast?location=Berlin&date=2025-01-01&timezone=Europe%2FBerlin",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "weather", "forecast"],
+              "query": [
+                {"key": "location", "value": "Berlin"},
+                {"key": "date", "value": "2025-01-01"},
+                {"key": "timezone", "value": "Europe/Berlin"}
+              ]
+            },
+            "description": "Gibt die Wettervorhersage für einen Ort und ein Datum zurück. Parameter:\n- location: Name des Ortes (z.B. Berlin)\n- date: Datum im Format YYYY-MM-DD\n- timezone: Zeitzone (z.B. Europe/Berlin).\nVerwendet die Open-Meteo API als Freestyle-Feature."
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {"key": "eventId", "value": ""},
+    {"key": "participantId", "value": ""},
+    {"key": "tagId", "value": ""}
+  ]
+}

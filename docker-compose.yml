@@ -1,0 +1,25 @@
+version: '3.1'
+
+services:
+  fwe-event-planner-db:
+    image: postgres:latest
+    restart: always
+    environment:
+      
+      POSTGRES_DB: event_planner_database
+      POSTGRES_USER: event_planner_user
+      POSTGRES_PASSWORD: securePassword123!
+    ports:
+      - 5433:5432
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-U', 'event_planner_user', '-d', 'event_planner_database']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - fwe-event-planner-db-data:/var/lib/postgresql/data
+
+volumes:
+  fwe-event-planner-db-data:
+    driver: local
+

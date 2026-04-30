@@ -1,0 +1,15 @@
+/** @type {import('ts-jest').JestConfigWithTsJest} **/
+module.exports = {
+  testEnvironment: 'node',
+  transform: {
+    '^.+.tsx?$': ['ts-jest', {}],
+  },
+  // ignore files from test/helpers
+  testPathIgnorePatterns: ['<rootDir>/test/helpers/', '<rootDir>/dist/'],
+  coveragePathIgnorePatterns: [
+    '<rootDir>/test/helpers/',
+    '<rootDir>/test/fixtures/',
+    '<rootDir>/dist/',
+  ],
+};
+    
